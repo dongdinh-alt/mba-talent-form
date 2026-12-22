@@ -1,0 +1,82 @@
+/* MBA Talent · branding on top of wmba-form.css (Western MBA layout, WSU navy + red, Montserrat). */
+.wmba {
+  --ink: #112456;
+  --brand: #082963;        /* WSU navy */
+  --brand-dark: #061D47;
+  --brand-wash: #EBF2F9;
+  --accent: #ED1C24;       /* MBA Talent red */
+  --ink-88: rgba(17, 36, 86, .92);
+  --ink-64: rgba(17, 36, 86, .8);    /* chữ phụ: 8:1 trên trắng (trước .68, 5.4:1) */
+  --ink-48: rgba(17, 36, 86, .66);   /* placeholder / nhãn mờ: ≥ 4.5:1 */
+  --ink-32: rgba(17, 36, 86, .32);
+  --ink-16: rgba(17, 36, 86, .16);
+  --ink-8: rgba(17, 36, 86, .08);
+  --ink-4: rgba(17, 36, 86, .04);
+  --light-blue: #E1EAF4;
+  --violet-wash: #EEF3F9;
+  --f-sans: "PSO Google Sans Flex", "Google Sans Flex", "Google Sans", system-ui, -apple-system, sans-serif;   /* body như Western MBA */
+  --f-head: "Montserrat", system-ui, -apple-system, sans-serif;                                          /* heading giữ font brand Talent */
+  letter-spacing: -.005em;
+}
+.wmba ::selection { background: rgba(8, 41, 99, .18); }
+.wmba-vi { font-weight: 400; color: var(--ink-64); }   /* a11y: 4.5:1+ (ink-48 chỉ 3.1:1) */
+.wmba-input::placeholder { color: var(--ink-48); }   /* placeholder nhạt hơn chữ đã nhập nhưng vẫn ≥ 4.5:1 */
+.wmba-info p { color: var(--ink); }   /* khung thông tin: chữ đậm màu như body (trước ink-64 trên nền xanh nhạt) */
+
+/* Banner: navy band, white logo, MBA Talent chevron pattern (PSO design system: <talent-pattern>, .pat-corner, Electric Blue 45% on Navy) */
+.wmba-banner { background: #082963; }
+.wmba-banner::after { display: none; }
+.wmba-banner-pat { position: absolute; top: 0; bottom: 0; right: 0; width: 66.667%; height: 100%; z-index: -1; pointer-events: none; --tp-fill: rgba(19, 72, 255, .45);
+  -webkit-mask: linear-gradient(270deg, #000 35%, transparent); mask: linear-gradient(270deg, #000 35%, transparent); }
+@media (max-width: 640px) { .wmba-banner-pat { width: 100%; } }
+.wmba-banner .wmba-logo.is-program { height: clamp(22px, 2.6vw, 36px); }
+.wmba-banner h1 { font-weight: 600; letter-spacing: -.02em; }
+.wmba-banner-sub { margin: 8px 0 0; font-size: 15px; line-height: 22px; color: rgba(255, 255, 255, .8); }
+
+/* Red accent: current step, eyebrows */
+.wmba-step-btn.is-current { border-bottom-color: var(--accent); }
+.wmba-mstep .track i { background: var(--accent); }
+.wmba-step-kicker { color: #D3141B; }   /* Talent red, đậm hơn cho chữ 13px: 5.4:1 (#ED1C24 chỉ 4.4:1) */
+
+/* Shared additions */
+.wmba-grid > .wmba-subh:first-child { margin-top: 0 !important; padding-top: 0; border-top: 0; }
+.wmba-subh-help { margin: -8px 0 0; }
+.wmba-intro-sub { margin: -8px 0 16px; }
+.wmba-intro-h { margin-top: 28px !important; }
+.wmba-intro-docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 20px; }
+.wmba-intro-docs h4 { margin: 0 0 10px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-64); }
+.wmba-helpline { text-align: center; margin: 24px 0 0; }
+.wmba-done-next { margin: 40px 0 0 !important; }
+.wmba-done-lead { max-width: 520px; margin: 8px auto 0; }
+.wmba-done .wmba-timeline { margin-top: 16px; }
+
+.wmba h1, .wmba h2, .wmba h3, .wmba h4, .wmba-dialog h3 { font-family: var(--f-head, "Montserrat", system-ui, sans-serif); }
+.wmba-dialog { color: #112456; }
+.wmba-dialog .wmba-btn.is-primary { background: #082963; }
+.wmba-dialog .wmba-btn.is-primary:hover { background: #061D47; }
+
+@media (max-width: 760px) {
+  .wmba-intro-docs { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* Body text: neutral grey scale (user, 2026-12-16). Headings keep the brand ink. */
+.wmba, .wmba-dialog {
+  --ink: #1F1F1F;                       /* 16.5:1 on white */
+  --ink-88: rgba(31, 31, 31, .92);
+  --ink-64: rgba(31, 31, 31, .76);      /* secondary text: 7.5:1 on white */
+  --ink-48: rgba(31, 31, 31, .64);      /* placeholders: 4.7:1 on the input fill */
+  --ink-32: rgba(31, 31, 31, .32);
+  --ink-16: rgba(31, 31, 31, .16);
+  --ink-8: rgba(31, 31, 31, .08);
+  --ink-4: rgba(31, 31, 31, .04);
+  --ink-head: #112456;
+}
+.wmba-main h2, .wmba-main h3, .wmba-main h4, .wmba-dialog h3 { color: var(--ink-head); }
+.wmba-dialog { color: var(--ink); }
+
+/* Download-form button inside an info box */
+.wmba-info .wmba-info-act { margin-top: 16px; }
+.wmba-info a.wmba-btn { text-decoration: none; }
+
+/* Cảnh báo đỏ: số năm dưới mức tối thiểu (vẫn cho nộp) */
+.wmba-warn.is-red { background: rgba(211, 20, 27, .08); color: #A3121A; }
