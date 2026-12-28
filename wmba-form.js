@@ -231,7 +231,7 @@
   // State
   // ---------------------------------------------------------------------------
   const blankRow = {
-    S01: () => ({ level: '', year: '', major: '', school: '', field: '', mode: '', gpa: '', scale: '10' }),
+    S01: () => ({ level: '', year: '', major: '', school: '', mode: '', gpa: '', scale: '10' }),
     W01: () => ({ period: { from: { m: '', y: '' }, to: { m: '', y: '' }, current: false }, nominee: false, company: '', title: '', industry: '', size: '', level: '', reports: '', desc: '' }),
   };
   const emptyDate = () => ({ d: '', m: '', y: '' });
@@ -375,7 +375,6 @@
     const n = parseNum(v), max = +(row && row.scale) || 100;
     return isNaN(n) || n < 0 || n > max ? [`Điểm GPA từ 0 đến ${max}`, `GPA must be between 0 and ${max}.`] : '';
   };
-  const PRE_MBA = '<strong>You will take the Pre-MBA foundation:</strong> 4 subjects, completed within 3 months. The same applies to graduates of Group 2 universities. Admissions will confirm after reviewing your application.';
 
   // Bằng cấp (như PSO MBA): 1 ô bằng + 1 ô bảng điểm chung cho mọi bằng đã khai, như QC, nhưng mỗi ô 1–25 file
   const DEGREE_DOCS = [
@@ -464,7 +463,7 @@
         { code: 'P11', width: 'half', label: ['Ngày cấp', 'Date of issue'], type: 'datetext', min: `${NOW_Y - 60}-01-01`, required: true, validate: pastDate },
         { code: 'P12', width: 'half', label: ['Nơi cấp', 'Place of issue'], type: 'text', required: true, help: () => state.P06 === 'passport' ? 'As printed on your passport.' : state.P06 === 'cccd' ? 'As printed on your Citizen ID card.' : 'As printed on your ID card or passport.' },
         { type: 'heading', label: ['Thông tin liên hệ', 'Contact details'] },
-        { code: 'P03', width: 'half', label: ['Email', 'Email'], type: 'email', required: true, autocomplete: 'email', help: 'For your confirmation email and offer letter.', validate: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : ['Email chưa đúng định dạng', 'Please enter a valid email address.'], dyn: v => emailSuggest(v) },
+        { code: 'P03', width: 'half', label: ['Email', 'Email'], type: 'email', required: true, autocomplete: 'email', help: 'For admissions updates and your offer letter.', validate: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : ['Email chưa đúng định dạng', 'Please enter a valid email address.'], dyn: v => emailSuggest(v) },
         { code: 'A03', width: 'half', label: ['Số di động', 'Mobile phone'], type: 'phone', required: true, validate: mobileRule },
         { code: 'P10', label: 'Zalo', short: 'On Zalo', type: 'checks', options: [{ v: 'yes', label: 'This number is on Zalo' }] },
         { code: 'P09', width: 'half', label: ['LinkedIn', 'LinkedIn profile'], type: 'url', placeholder: 'linkedin.com/in/…', optional: true, validate: v => /linkedin\.com\/.+/i.test(v) ? '' : ['Link LinkedIn chưa đúng', 'Please enter a valid LinkedIn URL.'] },
@@ -506,7 +505,6 @@
             { key: 'year', code: 'S01_year', width: 'half', label: ['Năm tốt nghiệp', 'Graduation year'], type: 'select', options: yearOpts, required: true },
             { key: 'major', code: 'S01_major', width: 'half', label: ['Chuyên ngành', 'Major'], type: 'text', required: true },
             { key: 'school', code: 'S01_school', width: 'half', label: ['Trường', 'School / University'], type: 'text', required: true, placeholder: 'Full name of the university' },
-            { key: 'field', code: 'S01_field', label: 'Field of study', type: 'radio', required: true, options: [{ v: 'business', label: 'Business, Economics or Management' }, { v: 'other', label: 'Other field' }] },
             { key: 'mode', code: 'S01_mode', label: 'Study mode', type: 'select', required: true, placeholder: 'Select study mode', options: [
               { v: 'fulltime_vn', label: 'Full-time, in Vietnam' },
               { v: 'joint_vn', label: 'International joint programme in Vietnam (e.g. RMIT, WSU Vietnam)' },
@@ -516,8 +514,6 @@
             { key: 'scale', code: 'S01_scale', width: 'half', label: 'Grading scale', type: 'select', options: [{ v: '10', label: 'Out of 10' }, { v: '4', label: 'Out of 4' }, { v: '100', label: 'Out of 100' }] },
           ],
         },
-        // Pre-MBA: chỉ khi không có bằng nào thuộc khối Kinh tế
-        { type: 'info', show: () => state.S01.some(r => r.field === 'other') && !state.S01.some(r => r.field === 'business'), html: () => note(PRE_MBA) },
         { type: 'heading', label: ['Trình độ tiếng Anh', 'English language proficiency'] },
         { code: 'S21', label: 'Have you completed, or do you intend to take, an English test (PTE / IELTS / TOEFL)?', short: 'English test', type: 'radio', required: true,
           options: [{ v: 'yes', label: 'Yes' }, { v: 'no', label: 'No' }], help: 'Results must be no more than 2 years old when the programme starts.' },
