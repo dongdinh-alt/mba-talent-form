@@ -25,7 +25,7 @@
     bilingual: false,                   // chỉ tiếng Anh (true = hiện kèm tiếng Việt: "Family name / Họ")
     storageKey: 'mba-talent-draft-v2',   // v2: đổi cấu trúc Step 1 (Full name, loại giấy tờ) và Step 4 (quá trình công tác)
     // Ngưỡng kinh nghiệm: tổng kinh nghiệm dưới mức chỉ cảnh báo đỏ; năm quản lý dưới mức thì chặn
-    thresholds: { expYears: 5, mgmtYears: 5, mismatchYears: 1 },   // quản lý dưới 5 năm: báo lỗi, không cho nộp
+    thresholds: { expYears: 5, mgmtYears: 3, mismatchYears: 1 },   // quản lý dưới 3 năm: báo lỗi, không cho nộp
     companySizes: [
       { v: 'lt50', label: ['Dưới 50 nhân sự', 'Under 50 employees'] },
       { v: '50-199', label: ['50–199 nhân sự', '50–199 employees'] },
@@ -519,9 +519,9 @@
           options: [{ v: 'yes', label: 'Yes' }, { v: 'no', label: 'No' }], help: 'Results must be no more than 2 years old when the programme starts.' },
         { code: 'S22', width: 'third', label: ['Bài thi', 'Test'], type: 'select', required: true, show: tested, placeholder: 'Select test', options: opt([['ielts', 'IELTS Academic'], ['toefl', 'TOEFL iBT'], ['pte', 'PTE Academic'], ['other', 'Other test']]) },
         { code: 'S23', width: 'twothird', label: ['Ngày thi', 'Test date (taken or planned)'], type: 'date3', years: range(NOW_Y + 2, NOW_Y - 5), required: true, show: tested },
-        { code: 'S24', width: 'third', label: ['Tổng điểm', 'Overall score'], type: 'number', optional: true, show: tested, help: 'Year 1 requires IELTS 6.0.', validate: numRule },
+        { code: 'S24', label: ['Tổng điểm', 'Overall score'], type: 'number', optional: true, show: tested, help: 'Required: IELTS 6.5, or 6.0 with enrolment in EAP5.', validate: numRule },
         {
-          code: 'S25', label: 'Sub-scores', optional: true, type: 'group', show: tested, help: 'For IELTS: no band below 5.5.', fields: [
+          code: 'S25', label: 'Sub-scores', optional: true, type: 'group', show: tested, help: 'For IELTS: no band below 6.0, or 5.0 with enrolment in EAP5.', fields: [
             { key: 'L', label: 'Listening', type: 'number', width: 'quarter', validate: numRule },
             { key: 'R', label: 'Reading', type: 'number', width: 'quarter', validate: numRule },
             { key: 'W', label: 'Writing', type: 'number', width: 'quarter', validate: numRule },
@@ -530,7 +530,7 @@
         },
         { code: 'S26', width: 'half', label: ['Bài test khác', 'Other test name'], type: 'text', optional: true, show: tested },
         { code: 'S27', width: 'half', label: ['Điểm', 'Other test score'], type: 'text', optional: true, show: tested },
-        { type: 'info', show: () => state.S21 === 'no', html: () => note('You can still submit your application. <strong>You will need a certificate meeting the Year 1 requirement (IELTS Academic 5.5 or equivalent) by 31/03/2027.</strong>') },
+        { type: 'info', show: () => state.S21 === 'no', html: () => note('You can still submit your application. <strong>You will need a certificate meeting the English requirement (IELTS Academic 6.5, or 6.0 with enrolment in EAP5, or equivalent) upon admission.</strong>') },
       ],
     },
     {
@@ -1096,14 +1096,13 @@
     const whenText = when ? `${pad(when.getHours())}:${pad(when.getMinutes())}, ${pad(when.getDate())}/${pad(when.getMonth() + 1)}` : '';
     const exp = [
       ['05+ years of experience', 'More than 5 years of work experience.'],
-      ['05+ years in management', 'At least 5 years of managerial experience.'],
+      ['03+ years in management', 'At least 3 years of managerial experience.'],
       ['Leadership potential & growth mindset', 'Leadership potential, and a commitment to learning and growth.'],
     ];
     const academic = [
       '<strong>Academic:</strong> a Bachelor’s degree or higher in Business or Economics from a university recognised by Western Sydney University Vietnam.',
       '<strong>Pre-MBA:</strong> graduates from other fields, or from Group 2 universities (as classified by Australia), complete 4 Pre-MBA foundation subjects within 3 months.',
-      '<strong>English, Year 1:</strong> IELTS Academic 6.0 (no band below 5.5) or an equivalent certificate.',
-      '<strong>English, Year 2:</strong> IELTS Academic 6.5 (no band below 6.0) or equivalent, achieved during Year 1. The programme includes academic English classes to support you.',
+      '<strong>English:</strong> IELTS Academic 6.5 (no band below 6.0), or 6.0 (no band below 5.0) with enrolment in EAP5, or an equivalent certificate, upon admission. EAP5 is an academic English course designed to help you qualify for the programme.',
     ];
     const docs = [
       ['Signed forms', [
